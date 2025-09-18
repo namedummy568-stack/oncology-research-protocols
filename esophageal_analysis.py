@@ -19,6 +19,10 @@ def detect_outliers(df, column, threshold=3):
     outliers = df[z_scores > threshold]
     return outliers
 
+def get_descriptive_statistics(df, column):
+    """Calculates descriptive statistics for a given column."""
+    return df[column].describe()
+
 def analyze_esophageal_data(filepath):
     """Main function to load, preprocess, and analyze esophageal cancer data."""
     data = load_data(filepath)
@@ -26,6 +30,9 @@ def analyze_esophageal_data(filepath):
     
     outliers = detect_outliers(processed_data, 'tumor_size')
     print(f"Detected {len(outliers)} outliers in 'tumor_size' column.")
+    
+    print("\nDescriptive statistics for 'tumor_size':")
+    print(get_descriptive_statistics(processed_data, 'tumor_size'))
     
     print("Data loaded and preprocessed successfully.")
     print(f"Number of records after preprocessing: {len(processed_data)}")
